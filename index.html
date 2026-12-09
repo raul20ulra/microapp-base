@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Microapp</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p id="demo" class="demo" hidden>Demostración · datos ficticios</p>
+      <h1 id="titulo">Microapp</h1>
+      <p id="subtitulo" class="sub"></p>
+    </div>
+    <label class="sr" for="app-selector">Cambiar de microapp</label>
+    <select id="app-selector" hidden></select>
+  </header>
+
+  <main>
+    <section id="resumen" class="resumen" aria-label="Resumen"></section>
+
+    <section class="panel" aria-labelledby="form-titulo">
+      <h2 id="form-titulo">Nuevo registro</h2>
+      <form id="form" novalidate>
+        <div class="campos"></div>
+        <div class="botones">
+          <button id="guardar" type="submit" class="primario">Añadir</button>
+          <button id="cancelar" type="button" hidden>Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="lista-titulo">
+      <div class="barra">
+        <h2 id="lista-titulo">Registros</h2>
+        <div class="filtros">
+          <label class="sr" for="buscar">Buscar</label>
+          <input id="buscar" type="search" placeholder="Buscar…">
+          <span id="filtro-wrap" hidden>
+            <label id="filtro-label" for="filtro"></label>
+            <select id="filtro"></select>
+          </span>
+        </div>
+      </div>
+      <div class="tabla-wrap">
+        <table>
+          <thead id="thead"></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div class="botones datos">
+        <button id="csv" type="button">Descargar CSV</button>
+        <button id="backup" type="button">Copia de seguridad</button>
+        <label class="boton">Restaurar copia<input id="restore" type="file" accept="application/json" hidden></label>
+        <button id="vaciar" type="button" class="borrar">Borrar todos los datos</button>
+      </div>
+    </section>
+    <p id="estado" class="estado" role="status" aria-live="polite"></p>
+    <p class="nota">Los datos se guardan solo en este navegador. Descarga copias de seguridad con regularidad.</p>
+  </main>
+
+  <!-- Configuraciones disponibles (una por microapp). Para un cliente, deja solo la suya. -->
+  <script src="configs/clientes.js"></script>
+  <script src="configs/inventario.js"></script>
+  <script src="configs/presupuestos.js"></script>
+  <script src="configs/tareas.js"></script>
+  <script>window.MICROAPP_DEFAULT = 'inventario';</script>
+  <script src="app.js"></script>
+</body>
+</html>
